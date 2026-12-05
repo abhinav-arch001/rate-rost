@@ -69,6 +69,56 @@ body {
   opacity: 0.72;
 }
 
+/* fixed low-visibility toast & jam-bulb watermark (results page) */
+.toast-backdrop {
+  position: fixed;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(8deg);
+  z-index: 1;
+  pointer-events: none;
+  width: min(720px, 118vw);
+  opacity: 0.16;
+}
+
+.toast-backdrop-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.toast-steam {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: steamFlow 3.4s ease-in-out infinite;
+}
+
+.toast-steam-2 {
+  animation-delay: 0.85s;
+  animation-duration: 3.8s;
+}
+
+.toast-steam-3 {
+  animation-delay: 1.6s;
+  animation-duration: 3.2s;
+}
+
+@keyframes steamFlow {
+  0% {
+    opacity: 0.2;
+    transform: translateY(10px) translateX(0) scaleY(0.88);
+  }
+  45% {
+    opacity: 0.95;
+    transform: translateY(-10px) translateX(5px) scaleY(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) translateX(-4px) scaleY(1.1);
+  }
+}
+
 /* top floating pill navbar */
 .navbar-wrap {
   position: relative;
@@ -658,7 +708,8 @@ body {
   .loading-dots span,
   .gift-box-btn,
   .gift-gate.is-bursting .burst-piece,
-  .plan-reveal.is-open {
+  .plan-reveal.is-open,
+  .toast-steam {
     animation: none;
   }
 }

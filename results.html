@@ -11,15 +11,82 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css?v=6" />
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 
 <body>
   <div class="page-shell">
     <!-- subtle tonal checkered canvas -->
     <div class="checker-canvas" aria-hidden="true"></div>
+
+    <!-- fixed low-visibility toast & jam-bulb watermark -->
+    <div class="toast-backdrop" aria-hidden="true">
+      <svg
+        class="toast-backdrop-svg"
+        viewBox="0 0 360 440"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <!-- rising steam wisps -->
+        <path
+          class="toast-steam toast-steam-1"
+          d="M150 112C138 92 162 72 148 48C140 34 146 18 156 10C151 24 156 36 164 48C178 70 156 92 150 112Z"
+          fill="#FDFBF2"
+        />
+        <path
+          class="toast-steam toast-steam-2"
+          d="M196 108C184 82 214 58 196 28C188 15 196 4 206 0C200 12 206 24 214 36C232 64 202 86 196 108Z"
+          fill="#FDFBF2"
+        />
+        <path
+          class="toast-steam toast-steam-3"
+          d="M242 118C234 98 256 80 244 58C238 46 244 34 252 26C248 38 252 48 258 58C270 78 250 98 242 118Z"
+          fill="#FDFBF2"
+        />
+
+        <!-- tilted toast slice -->
+        <g transform="rotate(10 180 270)">
+          <!-- 3D crust depth -->
+          <path
+            d="M84 144C84 122 106 108 134 110C156 100 204 100 226 110C254 108 276 122 276 144C276 160 266 172 260 180L260 366C260 384 246 398 228 398L132 398C114 398 100 384 100 366L100 180C94 172 84 160 84 144Z"
+            fill="#C99E52"
+            transform="translate(14 14)"
+          />
+          <!-- crust border -->
+          <path
+            d="M84 144C84 122 106 108 134 110C156 100 204 100 226 110C254 108 276 122 276 144C276 160 266 172 260 180L260 366C260 384 246 398 228 398L132 398C114 398 100 384 100 366L100 180C94 172 84 160 84 144Z"
+            fill="#E0BA6E"
+          />
+          <!-- inner bread face -->
+          <path
+            d="M96 148C96 130 114 119 138 121C158 112 202 112 222 121C246 119 264 130 264 148C264 161 255 171 249 178L249 360C249 375 237 386 222 386L138 386C123 386 111 375 111 360L111 178C105 171 96 161 96 148Z"
+            fill="#F4E09C"
+          />
+
+          <!-- jam lightbulb -->
+          <path
+            d="M180 154C146 154 120 180 120 214C120 236 131 254 146 268C154 276 157 284 158 294C158 299 162 303 167 303H193C198 303 202 299 202 294C203 284 206 276 214 268C229 254 240 236 240 214C240 180 214 154 180 154Z"
+            fill="#C73848"
+          />
+          <!-- glossy jam highlight -->
+          <path
+            d="M142 198C144 178 160 166 178 166"
+            stroke="#F5B3BA"
+            stroke-width="7"
+            stroke-linecap="round"
+            opacity="0.7"
+          />
+          <circle cx="138" cy="214" r="3.5" fill="#F5B3BA" opacity="0.7" />
+
+          <!-- jam bulb base ribs -->
+          <rect x="154" y="311" width="52" height="8" rx="4" fill="#C73848" />
+          <rect x="157" y="324" width="46" height="8" rx="4" fill="#C73848" />
+          <rect x="161" y="337" width="38" height="8" rx="4" fill="#C73848" />
+          <path d="M168 350H192C192 357 186.6 363 180 363C173.4 363 168 357 168 350Z" fill="#C73848" />
+        </g>
+      </svg>
+    </div>
 
     <!-- top floating pill navbar -->
     <header class="navbar-wrap">
@@ -59,7 +126,7 @@
         <!-- 1. overall percentage + roast skeleton -->
         <section class="skeleton-section" aria-label="overall score and roast">
           <div class="score-kicker-row">
-            <p class="results-kicker">the damage</p>
+            <p class="results-kicker">overall score</p>
           </div>
           <div class="score-number skeleton-score" id="overall-score">--%</div>
           <p class="score-verdict" id="score-verdict" aria-live="polite"></p>
@@ -91,6 +158,9 @@
                 <span class="scorecard-label">hook strength</span>
                 <span class="scorecard-pct">--%</span>
               </div>
+              <div class="scorecard-meter" aria-hidden="true">
+                <span class="scorecard-meter-fill"></span>
+              </div>
               <div class="skeleton-line skeleton-line-md"></div>
             </button>
 
@@ -98,6 +168,9 @@
               <div class="scorecard-top">
                 <span class="scorecard-label">pacing &amp; retention</span>
                 <span class="scorecard-pct">--%</span>
+              </div>
+              <div class="scorecard-meter" aria-hidden="true">
+                <span class="scorecard-meter-fill"></span>
               </div>
               <div class="skeleton-line skeleton-line-md"></div>
             </button>
@@ -107,6 +180,9 @@
                 <span class="scorecard-label">brand &amp; niche fit</span>
                 <span class="scorecard-pct">--%</span>
               </div>
+              <div class="scorecard-meter" aria-hidden="true">
+                <span class="scorecard-meter-fill"></span>
+              </div>
               <div class="skeleton-line skeleton-line-md"></div>
             </button>
 
@@ -114,6 +190,9 @@
               <div class="scorecard-top">
                 <span class="scorecard-label">audio &amp; video quality</span>
                 <span class="scorecard-pct">--%</span>
+              </div>
+              <div class="scorecard-meter" aria-hidden="true">
+                <span class="scorecard-meter-fill"></span>
               </div>
               <div class="skeleton-line skeleton-line-md"></div>
             </button>
@@ -163,33 +242,24 @@
                 <span class="burst-piece" style="--tx: 0px; --ty: 72px; --rot: 12deg;"></span>
               </div>
 
-              <button
-                type="button"
-                class="gift-box-btn"
-                id="gift-box-btn"
-                aria-expanded="false"
-                aria-controls="plan-reveal"
-              >
-                <svg
-                  class="gift-svg"
-                  width="76"
-                  height="76"
-                  viewBox="0 0 80 80"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
+              <button type="button" class="gift-box-btn" id="gift-box-btn" aria-expanded="false"
+                aria-controls="plan-reveal">
+                <svg class="gift-svg" width="76" height="76" viewBox="0 0 80 80" fill="none"
+                  xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <!-- box base -->
                   <rect x="14" y="34" width="52" height="36" rx="8" fill="#FDFBF2" stroke="#1E1918" stroke-width="3" />
                   <!-- vertical ribbon on base -->
                   <rect x="35" y="34" width="10" height="36" fill="#D8162C" stroke="#1E1918" stroke-width="2.5" />
                   <!-- lid group -->
                   <g class="gift-lid">
-                    <rect x="10" y="22" width="60" height="14" rx="6" fill="#FDFBF2" stroke="#1E1918" stroke-width="3" />
+                    <rect x="10" y="22" width="60" height="14" rx="6" fill="#FDFBF2" stroke="#1E1918"
+                      stroke-width="3" />
                     <rect x="35" y="22" width="10" height="14" fill="#D8162C" stroke="#1E1918" stroke-width="2.5" />
                     <!-- geometric bow -->
-                    <path d="M40 22C34 14 24 13 24 19C24 22 31 22 40 22Z" fill="#D8162C" stroke="#1E1918" stroke-width="2.5" stroke-linejoin="round" />
-                    <path d="M40 22C46 14 56 13 56 19C56 22 49 22 40 22Z" fill="#D8162C" stroke="#1E1918" stroke-width="2.5" stroke-linejoin="round" />
+                    <path d="M40 22C34 14 24 13 24 19C24 22 31 22 40 22Z" fill="#D8162C" stroke="#1E1918"
+                      stroke-width="2.5" stroke-linejoin="round" />
+                    <path d="M40 22C46 14 56 13 56 19C56 22 49 22 40 22Z" fill="#D8162C" stroke="#1E1918"
+                      stroke-width="2.5" stroke-linejoin="round" />
                     <circle cx="40" cy="22" r="3.5" fill="#FDFBF2" stroke="#1E1918" stroke-width="2.5" />
                   </g>
                 </svg>
@@ -200,101 +270,108 @@
 
           <div class="plan-reveal" id="plan-reveal" hidden>
             <div class="section-heading-wrap">
-              <h2 class="section-heading">7-day fix plan</h2>
+              <h2 class="section-heading">improve your media in 7 days</h2>
               <div class="plan-header-actions">
                 <button type="button" class="plan-reset-btn" id="plan-reset-btn" hidden>reset</button>
                 <span class="section-sub plan-progress" id="plan-progress">0 / 7 done</span>
               </div>
             </div>
 
-          <div class="plan-list" id="plan-list">
-            <button type="button" class="plan-row" aria-pressed="false">
-              <span class="plan-check" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="day-pill">day 1</span>
-              <div class="plan-skeleton-wrap">
-                <div class="skeleton-line skeleton-line-lg"></div>
-              </div>
-            </button>
-            <button type="button" class="plan-row" aria-pressed="false">
-              <span class="plan-check" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="day-pill">day 2</span>
-              <div class="plan-skeleton-wrap">
-                <div class="skeleton-line skeleton-line-md"></div>
-              </div>
-            </button>
-            <button type="button" class="plan-row" aria-pressed="false">
-              <span class="plan-check" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="day-pill">day 3</span>
-              <div class="plan-skeleton-wrap">
-                <div class="skeleton-line skeleton-line-lg"></div>
-              </div>
-            </button>
-            <button type="button" class="plan-row" aria-pressed="false">
-              <span class="plan-check" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="day-pill">day 4</span>
-              <div class="plan-skeleton-wrap">
-                <div class="skeleton-line skeleton-line-md"></div>
-              </div>
-            </button>
-            <button type="button" class="plan-row" aria-pressed="false">
-              <span class="plan-check" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="day-pill">day 5</span>
-              <div class="plan-skeleton-wrap">
-                <div class="skeleton-line skeleton-line-lg"></div>
-              </div>
-            </button>
-            <button type="button" class="plan-row" aria-pressed="false">
-              <span class="plan-check" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="day-pill">day 6</span>
-              <div class="plan-skeleton-wrap">
-                <div class="skeleton-line skeleton-line-md"></div>
-              </div>
-            </button>
-            <button type="button" class="plan-row" aria-pressed="false">
-              <span class="plan-check" aria-hidden="true">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="day-pill">day 7</span>
-              <div class="plan-skeleton-wrap">
-                <div class="skeleton-line skeleton-line-lg"></div>
-              </div>
-            </button>
-          </div>
+            <div class="plan-list" id="plan-list">
+              <button type="button" class="plan-row" aria-pressed="false">
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="day-pill">day 1</span>
+                <div class="plan-skeleton-wrap">
+                  <div class="skeleton-line skeleton-line-lg"></div>
+                </div>
+              </button>
+              <button type="button" class="plan-row" aria-pressed="false">
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="day-pill">day 2</span>
+                <div class="plan-skeleton-wrap">
+                  <div class="skeleton-line skeleton-line-md"></div>
+                </div>
+              </button>
+              <button type="button" class="plan-row" aria-pressed="false">
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="day-pill">day 3</span>
+                <div class="plan-skeleton-wrap">
+                  <div class="skeleton-line skeleton-line-lg"></div>
+                </div>
+              </button>
+              <button type="button" class="plan-row" aria-pressed="false">
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="day-pill">day 4</span>
+                <div class="plan-skeleton-wrap">
+                  <div class="skeleton-line skeleton-line-md"></div>
+                </div>
+              </button>
+              <button type="button" class="plan-row" aria-pressed="false">
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="day-pill">day 5</span>
+                <div class="plan-skeleton-wrap">
+                  <div class="skeleton-line skeleton-line-lg"></div>
+                </div>
+              </button>
+              <button type="button" class="plan-row" aria-pressed="false">
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="day-pill">day 6</span>
+                <div class="plan-skeleton-wrap">
+                  <div class="skeleton-line skeleton-line-md"></div>
+                </div>
+              </button>
+              <button type="button" class="plan-row" aria-pressed="false">
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="day-pill">day 7</span>
+                <div class="plan-skeleton-wrap">
+                  <div class="skeleton-line skeleton-line-lg"></div>
+                </div>
+              </button>
+            </div>
 
-          <div class="post-plan-copy">
-            <p class="post-plan-lead">
-              don't worry if your ideas for marketing are not working out
-            </p>
-            <p class="post-plan-sub">
-              you can still do better using jammie
-            </p>
-          </div>
+            <div class="post-plan-copy">
+              <p class="post-plan-lead">
+                don't worry if your ideas for marketing are not working out
+              </p>
+              <p class="post-plan-sub">
+                you can still do better using jammie
+              </p>
+            </div>
           </div>
         </section>
       </div>
@@ -309,12 +386,7 @@
 
         <div class="cream-arch-body cream-arch-body-results">
           <div class="arch-stack">
-            <a
-              href="https://jammie.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="primary-cta primary-cta-link"
-            >
+            <a href="https://jammie.ai" target="_blank" rel="noopener noreferrer" class="primary-cta primary-cta-link">
               join the waitinglist now
             </a>
             <a href="index.html" class="score-another-link">
@@ -357,94 +429,95 @@
         <div class="share-platforms-box">
           <p class="share-platforms-heading">share via</p>
           <div class="share-sheet-grid" role="list">
-          <button type="button" class="share-tile" data-platform="whatsapp" role="listitem">
-            <span class="share-tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-              </svg>
-            </span>
-            <span class="share-tile-label">whatsapp</span>
-          </button>
+            <button type="button" class="share-tile" data-platform="whatsapp" role="listitem">
+              <span class="share-tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </span>
+              <span class="share-tile-label">whatsapp</span>
+            </button>
 
-          <button type="button" class="share-tile" data-platform="instagram" role="listitem">
-            <span class="share-tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </span>
-            <span class="share-tile-label">instagram</span>
-          </button>
+            <button type="button" class="share-tile" data-platform="instagram" role="listitem">
+              <span class="share-tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </span>
+              <span class="share-tile-label">instagram</span>
+            </button>
 
-          <button type="button" class="share-tile" data-platform="facebook" role="listitem">
-            <span class="share-tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-              </svg>
-            </span>
-            <span class="share-tile-label">facebook</span>
-          </button>
+            <button type="button" class="share-tile" data-platform="facebook" role="listitem">
+              <span class="share-tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </span>
+              <span class="share-tile-label">facebook</span>
+            </button>
 
-          <button type="button" class="share-tile" data-platform="linkedin" role="listitem">
-            <span class="share-tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </span>
-            <span class="share-tile-label">linkedin</span>
-          </button>
+            <button type="button" class="share-tile" data-platform="linkedin" role="listitem">
+              <span class="share-tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </span>
+              <span class="share-tile-label">linkedin</span>
+            </button>
 
-          <button type="button" class="share-tile" data-platform="x" role="listitem">
-            <span class="share-tile-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4l16 16" />
-                <path d="M20 4L4 20" />
-              </svg>
-            </span>
-            <span class="share-tile-label">x / twitter</span>
-          </button>
+            <button type="button" class="share-tile" data-platform="x" role="listitem">
+              <span class="share-tile-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4l16 16" />
+                  <path d="M20 4L4 20" />
+                </svg>
+              </span>
+              <span class="share-tile-label">x / twitter</span>
+            </button>
 
-          <button type="button" class="share-tile" data-platform="telegram" role="listitem">
-            <span class="share-tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 2L11 13" />
-                <path d="M22 2l-7 20-4-9-9-4 20-7z" />
-              </svg>
-            </span>
-            <span class="share-tile-label">telegram</span>
-          </button>
+            <button type="button" class="share-tile" data-platform="telegram" role="listitem">
+              <span class="share-tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 2L11 13" />
+                  <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </span>
+              <span class="share-tile-label">telegram</span>
+            </button>
 
-          <button type="button" class="share-tile" data-platform="email" role="listitem">
-            <span class="share-tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="M22 7l-10 7L2 7" />
-              </svg>
-            </span>
-            <span class="share-tile-label">email</span>
-          </button>
+            <button type="button" class="share-tile" data-platform="email" role="listitem">
+              <span class="share-tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M22 7l-10 7L2 7" />
+                </svg>
+              </span>
+              <span class="share-tile-label">email</span>
+            </button>
 
-          <button type="button" class="share-tile" data-platform="copy" role="listitem">
-            <span class="share-tile-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-            </span>
-            <span class="share-tile-label">copy link</span>
-          </button>
-        </div>
+            <button type="button" class="share-tile" data-platform="copy" role="listitem">
+              <span class="share-tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </span>
+              <span class="share-tile-label">copy link</span>
+            </button>
+          </div>
         </div>
 
         <div class="share-sheet-footer">
@@ -462,7 +535,7 @@
     </div>
   </div>
 
-  <script src="results.js?v=3"></script>
+  <script src="results.js?v=4"></script>
 </body>
 
 </html>
